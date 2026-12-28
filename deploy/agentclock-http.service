@@ -1,0 +1,14 @@
+[Unit]
+Description=AgentClock HTTP MCP server
+After=network.target
+
+[Service]
+Environment=PYTHONUNBUFFERED=1
+Type=simple
+WorkingDirectory=%h/agentclock-mcp
+ExecStart=%h/.venvs/agentclock/bin/agentclock-http
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentClock - Public MCP time service for AI agents</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta name="description" content="AgentClock is a public MCP server that gives AI agents NTP-anchored time: live UTC and elapsed time with no account or API key.">
+<link rel="canonical" href="https://agentclock.andalabx.com/">
+<meta property="og:title" content="AgentClock - Public MCP time service for AI agents">
+<meta property="og:description" content="AgentClock is a public MCP server that gives AI agents NTP-anchored time: live UTC and elapsed time.">
+<meta property="og:url" content="https://agentclock.andalabx.com/">
+<meta property="og:image" content="https://agentclock.andalabx.com/og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AgentClock - Public MCP time service for AI agents">
+<meta name="twitter:description" content="AgentClock is a public MCP server that gives AI agents NTP-anchored time: live UTC and elapsed time.">
+<meta name="twitter:image" content="https://agentclock.andalabx.com/og-v2.png">
+<meta name="twitter:image:alt" content="AgentClock social card: a black outline clock icon beside the word AGENTCLOCK, with the lines NTP-anchored time for AI agents. and A public MCP service.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AgentClock","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://agentclock.andalabx.com/","description":"A public MCP server that gives AI agents NTP-anchored time through on-demand tool calls.","provider":{"@type":"Organization","name":"AndaLabX","url":"https://andalabx.com"}}
+</script>
+<style>
+  :root { --ink:#0a0a0a; --code:#f4f4f4; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 1.25rem;
+    background: #fff; color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; letter-spacing: .12em; margin: 0 0 .2rem; }
+  .tag { font-size: 1.05rem; margin: 0 0 1.6rem; }
+  .url { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92rem; }
+  .copy-btn { border: 0; background: none; padding: 0 0 0 .35rem; cursor: pointer;
+    color: var(--ink); font: inherit; opacity: .6; }
+  .copy-btn:hover { opacity: 1; text-decoration: underline; }
+  .copy-btn sup { font-size: .65em; }
+  .snippet { position: relative; }
+  .snippet > .copy-btn { position: absolute; top: .5rem; right: .6rem; background: var(--code); padding: .05rem .35rem; border-radius: 3px; box-shadow: 0 0 0 4px var(--code); opacity: 1; }
+  .logo { display: block; width: 92px; height: 92px; margin: 0 0 1.2rem; }
+  main > .logo, main > h1, main > .tag, main > .url {
+    text-align: center; margin-left: auto; margin-right: auto;
+  }
+  h2 {
+    font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase;
+    margin: 2.2rem 0 .9rem;
+  }
+  p { margin: 0 0 .9rem; }
+  ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
+  li { margin-bottom: .35rem; }
+  pre {
+    background: var(--code); padding: .9rem 1rem; border-radius: 6px;
+    overflow-x: auto; font: 13.5px/1.5 ui-monospace, Menlo, Consolas, monospace;
+    margin: 0 0 1rem;
+  }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  p code, li code { background: var(--code); padding: .1rem .3rem; border-radius: 3px; font-size: .9em; }
+  .tool { font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  a { color: var(--ink); text-decoration: underline; }
+  .foot { margin-top: 2.4rem; text-align: center; }
+  @media (min-width: 700px) {
+    body { padding: 3rem 1.5rem; }
+    h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Abstract clock and agent" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="44" fill="none" stroke="#0a0a0a" stroke-width="3"/>
+    <line id="ch" x1="60" y1="60" x2="60" y2="36" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round"/>
+    <line id="cm" x1="60" y1="60" x2="60" y2="26" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/>
+    <line id="cs" x1="60" y1="60" x2="60" y2="22" stroke="#0a0a0a" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="3" fill="#0a0a0a"/>
+    <line x1="98" y1="22" x2="103" y2="22" stroke="#0a0a0a" stroke-width="2"/>
+    <rect x="103" y="14" width="16" height="16" rx="4" fill="none" stroke="#0a0a0a" stroke-width="2.5"/>
+  </svg>
+
+  <h1>AGENTCLOCK</h1>
+  <p class="tag">AgentClock gives AI agents NTP-anchored time.</p>
+  <p class="url">https://agentclock.andalabx.com/mcp<button class="copy-btn" type="button" id="copy-url" title="Copy URL" aria-label="Copy URL"><sup id="copy-label">copy</sup></button></p>
+
+  <p>AgentClock is a public MCP service that any MCP-capable agent can call. A normal agent process does not automatically check the time between messages, so an agent cannot by itself feel time passing or say how long it has been idle, how long a task has taken, or whether it has passed a deadline.</p>
+  <p>The <a href="https://arxiv.org/abs/2610.09944" target="_blank" rel="noopener noreferrer">AgentTime research (arXiv:2610.09944)</a> benchmarks whether agents can estimate and control their own runtime; it finds that removing temporal information more than doubles elapsed-time deviation for some models. AgentClock is a public clock an agent can call; it is not the tool evaluated in that paper.</p>
+  <p>Point your agent at the public MCP URL, and it can call AgentClock whenever it needs the time.</p>
+
+  <h2>Add it to your agent</h2>
+  <p>AgentClock is a standard streamable HTTP MCP server, so any agent that can add an MCP server by URL can use it. The configuration format below is common to most agents, but if your agent uses a different key name, use the same URL and type in that format.</p>
+  <div class="snippet">
+    <button class="copy-btn copy-code" type="button" id="copy-config" title="Copy configuration" aria-label="Copy configuration"><sup id="config-label">copy</sup></button>
+    <pre><code>{
+  "mcpServers": {
+    "agentclock": {
+      "type": "streamable-http",
+      "url": "https://agentclock.andalabx.com/mcp"
+    }
+  }
+}</code></pre>
+  </div>
+  <p>Reload the agent, and the five tools will register automatically.</p>
+
+  <h2>Make your agent use it</h2>
+  <p>An MCP tool is something that your agent calls when it decides to, so it is not fused into your agent, and nothing runs inside your agent between turns. The tool only helps when your agent actually calls it, so add this line to your agent's instructions to make it a habit:</p>
+  <div class="snippet">
+    <button class="copy-btn copy-code" type="button" id="copy-prompt" title="Copy instruction" aria-label="Copy instruction"><sup id="prompt-label">copy</sup></button>
+    <pre><code>At the start of every task and during long work, call AgentClock clock_now to get the current NTP-derived time, and use clock_gap to measure elapsed time instead of guessing it. Check clock_status to confirm the clock is healthy and synchronized, and clock_beats to confirm it kept ticking during silence. Call clock_sync when a result looks stale. Never estimate elapsed time from your own sense of duration.</code></pre>
+  </div>
+  <p>The daemon runs continuously and re-syncs every five minutes; the HTTP server reads the anchor it writes. Responses report the source, anchor age, and whether the anchor is stale. When the source is <code>ntp+monotonic</code> the answer is NTP-derived; otherwise it falls back to the host clock and reports <code>system</code>. The service does not give an agent a subjective sense of time passing. It gives the agent a real clock to check rather than a duration to guess.</p>
+
+  <h2>Timezones</h2>
+  <p>The instant is universal, while the timezone is only a display layer that belongs to the agent rather than to AgentClock. AgentClock enforces and caches no timezone, so it resolves the local rendering afresh on every call, and any change in the agent's timezone shows up on the next call without a restart.</p>
+  <p>Pass an IANA name such as <code>America/New_York</code> or an offset such as <code>+02:00</code> as the <code>tz</code> argument, and the IANA database will handle daylight saving. If no zone is given, the clock will use its own local zone, and the UTC time and Unix timestamp in every response will remain the same instant regardless of the display zone.</p>
+
+  <h2>The tools</h2>
+  <p><span class="tool">clock_now</span> returns the current NTP-derived instant in UTC and Unix, along with the local rendering in the caller's zone, the source tier, the offset from the host clock, and the NTP sources from the last sync. It also accepts an optional <code>tz</code> argument.</p>
+  <p><span class="tool">clock_status</span> is an alias for <span class="tool">clock_now</span>; both return the same status payload.</p>
+  <p><span class="tool">clock_sync</span> requests a re-sync against the NTP servers. If the anchor is less than 60 seconds old it returns <code>deferred</code> without querying NTP.</p>
+  <p><span class="tool">clock_gap</span> reports the time since this caller's previous AgentClock tool call. It is process-local and resets on restart.</p>
+  <p><span class="tool">clock_beats</span> reports the daemon heartbeat count since daemon start and its uptime.</p>
+
+  <h2>How it works</h2>
+  <p>The clock queries five public NTP servers in parallel and requires a quorum: at least three responses and at least two offsets agreeing within two seconds. It refuses to write an anchor when no quorum exists. An anchor records the boot ID and is advanced with the boot-time monotonic clock; it is rejected after a reboot and flagged stale after 15 minutes without a fresh sync. If no valid anchor exists, it falls back to the system clock and reports its source as "system".</p>
+  <p>No software creates time, and every physical clock drifts, so AgentClock disciplines itself against external references instead of pretending to generate time. It is independent of the host wall clock, but it is not independent of physics.</p>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li>A 421 Misdirected Request means that the Host header is wrong, so use <code>agentclock.andalabx.com</code> as the host.</li>
+    <li>A 502 Bad Gateway means that the service is starting or down, so retry briefly.</li>
+    <li>There is no 401 and no token to configure. A bare GET to /mcp returns 400 because it is not a valid MCP request, but an MCP client that connects normally will work.</li>
+    <li>A 429 means the per-IP rate limit was reached; wait the Retry-After value (60 seconds) and retry.</li>
+  </ul>
+
+  <div class="foot">
+    <p>&copy; <a href="https://andalabx.com" target="_blank" rel="noopener noreferrer">AndaLabX</a> 2026. Released under the <a href="/license">MIT License</a>; AgentClock is a trademark of AndaLabX.</p>
+    <p><a href="/privacy">Privacy</a> &middot; <a href="/license">License</a> &middot; <a href="https://github.com/andalabx/agentclock-mcp" target="_blank" rel="noopener noreferrer">Source</a></p>
+    <p>AgentClock is a public MCP service.</p>
+    <p>For feedback and support, email <a href="mailto:vera@andalabx.com">vera@andalabx.com</a>.</p>
+  </div>
+
+</main>
+<script>
+(function () {
+  function wireCopy(btnId, labelId, getText, target) {
+    var btn = document.getElementById(btnId);
+    var label = document.getElementById(labelId);
+    btn.addEventListener("click", function () {
+      var text = getText();
+      var done = function () { label.textContent = "copied"; setTimeout(function () { label.textContent = "copy"; }, 1500); };
+      try { fetch("/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: target }), keepalive: true }); } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(t); done();
+      }
+    });
+  }
+  wireCopy("copy-url", "copy-label", function () { return "https://agentclock.andalabx.com/mcp"; }, "url");
+  wireCopy("copy-config", "config-label", function () { return document.getElementById("copy-config").parentNode.querySelector("code").textContent.trim(); }, "config");
+  wireCopy("copy-prompt", "prompt-label", function () { return document.getElementById("copy-prompt").parentNode.querySelector("code").textContent.trim(); }, "prompt");
+  function tick() {
+    var d = new Date();
+    var ms = d.getUTCMilliseconds() / 1000;
+    var s = d.getUTCSeconds() + ms;
+    var m = d.getUTCMinutes() + s / 60;
+    var h = (d.getUTCHours() % 12) + m / 60;
+    document.getElementById("ch").setAttribute("transform", "rotate(" + (h * 30) + " 60 60)");
+    document.getElementById("cm").setAttribute("transform", "rotate(" + (m * 6) + " 60 60)");
+    document.getElementById("cs").setAttribute("transform", "rotate(" + (s * 6) + " 60 60)");
+  }
+  tick();
+  setInterval(tick, 50);
+})();
+</script>
+</body>
+</html>

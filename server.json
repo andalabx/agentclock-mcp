@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.andalabx/agentclock-mcp",
+  "title": "AgentClock",
+  "description": "NTP-anchored time for AI agents: on-demand UTC, timezone conversion, and elapsed time over MCP",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/andalabx/agentclock-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agentclock-mcp",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agentclock.andalabx.com/mcp"
+    }
+  ]
+}

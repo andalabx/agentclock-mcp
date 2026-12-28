@@ -1,0 +1,15 @@
+[Unit]
+Description=AgentClock continuous time daemon
+After=network.target
+
+[Service]
+Environment=PYTHONUNBUFFERED=1
+Type=simple
+ExecStart=%h/.venvs/agentclock/bin/agentclockd
+Restart=always
+RestartSec=5
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target

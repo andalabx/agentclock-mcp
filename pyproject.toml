@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentclock-mcp"
+version = "0.1.0"
+description = "NTP-anchored time for AI agents: MCP server, HTTP endpoint, and daemon"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Anda Usman", email = "anda@andalabx.com" },
+  { name = "Vera Anda", email = "vera@andalabx.com" },
+]
+keywords = ["mcp", "time", "ntp", "ai-agents"]
+dependencies = [
+  "mcp==2.3.0",
+  "starlette==1.10.0",
+  "uvicorn==0.55.0",
+  "anyio==4.16.0",
+  "sse-starlette==3.7.1",
+]
+
+[project.scripts]
+agentclock-mcp = "agentclock.mcp_server:main"
+agentclock-http = "agentclock.http:main"
+agentclockd = "agentclock.daemon:main"
+agentclock-status = "agentclock.status:main"
+agentclock-usage = "agentclock.usage_report:main"
+agentclock-analytics = "agentclock.analytics_report:main"
+
+[project.urls]
+Source = "https://github.com/andalabx/agentclock-mcp"
+Homepage = "https://agentclock.andalabx.com"
+
+[tool.setuptools.packages.find]
+include = ["agentclock*"]
